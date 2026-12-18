@@ -1,0 +1,20 @@
+/* VyapaarAI — billing: product picker, cart, totals, payment mode switch */
+/* billing */
+.billgrid{display:grid;gap:16px}
+@media(min-width:900px){.billgrid{grid-template-columns:1.55fr 1fr;align-items:start}}
+.pickgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:11px}
+@media(min-width:640px){.pickgrid{grid-template-columns:repeat(3,1fr)}}
+.pick{text-align:left;background:var(--surface);border:1.5px solid var(--border);border-radius:16px;padding:12px;box-shadow:var(--shadow);position:relative}
+.pick:disabled{opacity:.45}
+.pick b{display:block;font-size:14.5px;line-height:1.3;margin-top:9px}
+.pick .p{color:var(--accent);font-weight:900;margin-top:3px}
+.pick .s{font-size:12px;color:var(--dim)}
+.pick .cnt{position:absolute;top:9px;right:9px;background:var(--accent);color:#fff;font-weight:900;min-width:26px;height:26px;border-radius:99px;display:grid;place-items:center;font-size:13px;padding:0 7px}
+.cartline{display:flex;align-items:center;gap:9px;padding:10px 0;border-bottom:1px solid var(--border)}
+.cartline .grow{flex:1;min-width:0}.cartline b{display:block;font-size:14.5px}
+.qty{display:flex;align-items:center;gap:5px}.qty button{width:36px;height:36px;border-radius:10px;background:var(--surface3);border:1.5px solid var(--border);font-weight:900;font-size:17px}
+.totrow{display:flex;justify-content:space-between;padding:6px 0;font-size:15px}
+.totrow.grand{font-size:20px;font-weight:900;border-top:2px solid var(--border);margin-top:7px;padding-top:11px}
+.seg{display:flex;background:var(--surface3);border:1.5px solid var(--border);border-radius:14px;padding:4px;gap:4px}
+.seg button{flex:1;border-radius:10px;font-weight:800;color:var(--dim);min-height:44px}
+.seg button.on{background:var(--accent);color:#fff}
