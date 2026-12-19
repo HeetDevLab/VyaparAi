@@ -56,7 +56,7 @@ const ALIAS={maggi:"maggi",atta:"atta",aata:"atta",namak:"salt",salt:"salt",dood
 "મેગી":"maggi","લોટ":"atta","આટો":"atta","મીઠું":"salt","દૂધ":"milk","પારલે":"parle","બિસ્કિટ":"parle","તેલ":"oil","ચોખા":"rice","સર્ફ":"surf","કોલગેટ":"colgate","કોલા":"coca","ભુજિયા":"bhujia","નમકીન":"bhujia","સાબુ":"dove"};
 function aliasHit(s,k){return /^[\x00-\x7F]+$/.test(k)?new RegExp("\\b"+k+"\\b").test(s):s.includes(k)}
 function findProduct(q){if(!q)return null;const s=q.toLowerCase();for(const k in ALIAS){if(aliasHit(s,k)){const p=S.products.find(p=>p.name.toLowerCase().includes(ALIAS[k]));if(p)return p}}
- return S.products.find(p=>p.name.toLowerCase().split(/[\s-]+/).some(w=>w.length>3&&s.includes(w)))||null}
+ return S.products.find(p=>p.name.toLowerCase().split(/[\s-]+/).some(w=>w.length>3&&new RegExp("\\b"+w.replace(/[^a-z0-9]/g,"")+"\\b").test(s)))||null}
 function createBill(lines,mode,customerName,discountPct,applyGst){
  const subtotal=lines.reduce((s,l)=>s+l.amount,0);
  const discount=Math.round(subtotal*(discountPct||0)/100);
