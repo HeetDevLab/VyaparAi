@@ -1,12 +1,76 @@
+/* ============================================================
+   VyapaarAI — Smart Shop Manager (by HeetDevLab)
+   File : assets/css/utilities.css
+   Kaam : Chhoti helper classes aur final polish.
+   Is file me:
+     - Hidden, spacing jaise utility classes
+     - Keyboard focus aur desktop hover polish
+     - Reduced-motion aur print ke liye rules
+   Note : Ye web-live (demo) version hai — data browser me
+          hi rehta hai, refresh par demo data wapas aata hai.
+   ============================================================ */
+
 /* VyapaarAI — utilities & polish */
-.hidden{display:none!important}
-.fade{animation:fadein .25s ease both}@keyframes fadein{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:none}}
-@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+.hidden {
+  display: none !important;
+}
+.fade {
+  animation: fadein 0.25s ease both;
+}
+@keyframes fadein {
+  from {
+    opacity: 0;
+    transform: translateY(7px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation: none !important;
+    transition: none !important;
+  }
+  html {
+    scroll-behavior: auto;
+  }
+}
 
 /* polish: keyboard focus, gentle desktop hover, print */
-:focus-visible{outline:3px solid var(--sky);outline-offset:2px;border-radius:8px}
-@media(hover:hover) and (min-width:900px){
- .card,.qtile,.pick,.briefcard{transition:transform .15s ease,border-color .15s ease,box-shadow .15s ease}
- .qtile:hover,.pick:hover,.briefcard:hover{transform:translateY(-2px);border-color:var(--accent)}
+:focus-visible {
+  outline: 3px solid var(--sky);
+  outline-offset: 2px;
+  border-radius: 8px;
 }
-@media print{.sidebar,.bottomnav,.fab,.chat,.topbar .searchbox,.topbar .langsel,#settingsBtn{display:none!important}.main{padding:0}}
+@media (hover: hover) and (min-width: 900px) {
+  .card,
+  .qtile,
+  .pick,
+  .briefcard {
+    transition:
+      transform 0.15s ease,
+      border-color 0.15s ease,
+      box-shadow 0.15s ease;
+  }
+  .qtile:hover,
+  .pick:hover,
+  .briefcard:hover {
+    transform: translateY(-2px);
+    border-color: var(--accent);
+  }
+}
+@media print {
+  .sidebar,
+  .bottomnav,
+  .fab,
+  .chat,
+  .topbar .searchbox,
+  .topbar .langsel,
+  #settingsBtn {
+    display: none !important;
+  }
+  .main {
+    padding: 0;
+  }
+}

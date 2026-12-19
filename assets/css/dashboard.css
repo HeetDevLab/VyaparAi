@@ -1,27 +1,161 @@
+/* ============================================================
+   VyapaarAI — Smart Shop Manager (by HeetDevLab)
+   File : assets/css/dashboard.css
+   Kaam : Home dashboard ke khaas cards ki styling.
+   Is file me:
+     - Subah ke Kaam (morning tasks) rows
+     - Udhaar Recovery Center card
+     - Export / backup card
+     - AI Munim Brief card
+   Note : Ye web-live (demo) version hai — data browser me
+          hi rehta hai, refresh par demo data wapas aata hai.
+   ============================================================ */
+
 /* VyapaarAI — dashboard: morning tasks, udhaar recovery, export, AI brief */
 /* morning tasks + recovery + export */
-.taskrow{display:flex;gap:12px;align-items:center;padding:12px 0;border-bottom:1px solid var(--border)}
-.taskrow:last-child{border-bottom:0}
-.taskrow .ic{width:42px;height:42px;border-radius:13px;background:var(--surface2);display:grid;place-items:center;flex:none;font-size:19px}
-.taskrow .grow{flex:1;min-width:0}.taskrow p{margin:2px 0 0;color:var(--dim);font-size:13.5px;line-height:1.45}
-.taskrow.done{opacity:.55}.taskrow.done b{text-decoration:line-through}
-.taskacts{display:flex;gap:7px;flex-wrap:wrap;justify-content:flex-end}
-.exportgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:12px}
-@media(min-width:700px){.exportgrid{grid-template-columns:repeat(3,1fr)}}
-.exportgrid .btn{width:100%}
-.confirmbox{margin-top:10px;background:var(--warn-soft);border:1.5px solid var(--warn);border-radius:13px;padding:12px;color:var(--text)}
-.undorow{margin-top:10px}
-@media(max-width:560px){.taskrow{flex-wrap:wrap}.taskacts{width:100%;justify-content:flex-start;padding-left:54px}
-.forecasttbl th:nth-child(2),.forecasttbl td:nth-child(2),.forecasttbl th:nth-child(6),.forecasttbl td:nth-child(6){display:none}}
+.taskrow {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--border);
+}
+.taskrow:last-child {
+  border-bottom: 0;
+}
+.taskrow .ic {
+  width: 42px;
+  height: 42px;
+  border-radius: 13px;
+  background: var(--surface2);
+  display: grid;
+  place-items: center;
+  flex: none;
+  font-size: 19px;
+}
+.taskrow .grow {
+  flex: 1;
+  min-width: 0;
+}
+.taskrow p {
+  margin: 2px 0 0;
+  color: var(--dim);
+  font-size: 13.5px;
+  line-height: 1.45;
+}
+.taskrow.done {
+  opacity: 0.55;
+}
+.taskrow.done b {
+  text-decoration: line-through;
+}
+.taskacts {
+  display: flex;
+  gap: 7px;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+}
+.exportgrid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px;
+  margin-top: 12px;
+}
+@media (min-width: 700px) {
+  .exportgrid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+.exportgrid .btn {
+  width: 100%;
+}
+.confirmbox {
+  margin-top: 10px;
+  background: var(--warn-soft);
+  border: 1.5px solid var(--warn);
+  border-radius: 13px;
+  padding: 12px;
+  color: var(--text);
+}
+.undorow {
+  margin-top: 10px;
+}
+@media (max-width: 560px) {
+  .taskrow {
+    flex-wrap: wrap;
+  }
+  .taskacts {
+    width: 100%;
+    justify-content: flex-start;
+    padding-left: 54px;
+  }
+  .forecasttbl th:nth-child(2),
+  .forecasttbl td:nth-child(2),
+  .forecasttbl th:nth-child(6),
+  .forecasttbl td:nth-child(6) {
+    display: none;
+  }
+}
 
 /* AI Munim Brief */
-.brief{border-color:var(--accent);background:linear-gradient(180deg,var(--surface3),var(--surface))}
-.briefgrid{display:grid;gap:10px;margin-top:13px;grid-template-columns:1fr}
-@media(min-width:700px){.briefgrid{grid-template-columns:1fr 1fr}}
-.briefcard{display:flex;align-items:center;gap:12px;text-align:left;background:var(--surface);border:1.5px solid var(--border);border-radius:15px;padding:13px 15px;box-shadow:var(--shadow);width:100%}
-.briefcard:hover{border-color:var(--accent)}
-.briefcard .ic{width:42px;height:42px;border-radius:13px;background:var(--surface2);display:grid;place-items:center;flex:none;font-size:19px}
-.briefcard .grow{flex:1;min-width:0}
-.briefcard b{display:block;font-size:15px}
-.briefcard small{color:var(--dim);font-size:13px;line-height:1.45;display:block;margin-top:2px}
-.briefcard .arr{color:var(--accent);font-weight:900;font-size:18px;flex:none}
+.brief {
+  border-color: var(--accent);
+  background: linear-gradient(180deg, var(--surface3), var(--surface));
+}
+.briefgrid {
+  display: grid;
+  gap: 10px;
+  margin-top: 13px;
+  grid-template-columns: 1fr;
+}
+@media (min-width: 700px) {
+  .briefgrid {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+.briefcard {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  text-align: left;
+  background: var(--surface);
+  border: 1.5px solid var(--border);
+  border-radius: 15px;
+  padding: 13px 15px;
+  box-shadow: var(--shadow);
+  width: 100%;
+}
+.briefcard:hover {
+  border-color: var(--accent);
+}
+.briefcard .ic {
+  width: 42px;
+  height: 42px;
+  border-radius: 13px;
+  background: var(--surface2);
+  display: grid;
+  place-items: center;
+  flex: none;
+  font-size: 19px;
+}
+.briefcard .grow {
+  flex: 1;
+  min-width: 0;
+}
+.briefcard b {
+  display: block;
+  font-size: 15px;
+}
+.briefcard small {
+  color: var(--dim);
+  font-size: 13px;
+  line-height: 1.45;
+  display: block;
+  margin-top: 2px;
+}
+.briefcard .arr {
+  color: var(--accent);
+  font-weight: 900;
+  font-size: 18px;
+  flex: none;
+}

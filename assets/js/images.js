@@ -1,3 +1,15 @@
+/* ============================================================
+   VyapaarAI — Smart Shop Manager (by HeetDevLab)
+   File : assets/js/images.js
+   Kaam : Dono images data-URI text ke roop me, taaki ZIP/GitHub par binary file ke bina bhi chalein.
+   Is file me:
+     - IMG_SHOP_HERO  : dashboard banner ki kirana shop image
+     - IMG_ASSISTANT  : Assistant avatar + browser favicon
+     - Base64 text chhoti-chhoti lines me toda gaya hai
+   Note : Ye web-live (demo) version hai — data browser me
+          hi rehta hai, refresh par demo data wapas aata hai.
+   ============================================================ */
+
 /* VyapaarAI — images as data-URI constants.
    GitHub snapshot push sirf UTF-8 text files le sakta hai, binary .webp nahi,
    isliye dono images yahan text ke roop me rakhi hain.

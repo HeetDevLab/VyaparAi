@@ -1,25 +1,218 @@
+/* ============================================================
+   VyapaarAI — Smart Shop Manager (by HeetDevLab)
+   File : assets/css/assistant.css
+   Kaam : Vyapaar Assistant chat ki styling — floating button aur chat panel.
+   Is file me:
+     - Floating Assistant button (FAB)
+     - Chat panel, message bubbles aur suggestion chips
+     - Chat ke andar mini tables aur receipt card
+     - Mic / send button aur input bar
+   Note : Ye web-live (demo) version hai — data browser me
+          hi rehta hai, refresh par demo data wapas aata hai.
+   ============================================================ */
+
 /* VyapaarAI — assistant: floating button, chat panel, messages, receipt */
 /* assistant */
-.fab{position:fixed;right:16px;bottom:calc(88px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));z-index:60;display:flex;align-items:center;gap:9px;background:linear-gradient(90deg,var(--accent),var(--accent2));color:#fff;font-weight:900;padding:14px 19px;border-radius:999px;box-shadow:0 18px 36px -12px rgba(29,78,216,.85);font-size:15.5px}
-@media(min-width:900px){.fab{bottom:28px;right:28px}}
-.chat{position:fixed;z-index:80;right:12px;left:12px;bottom:calc(12px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));height:min(640px,86dvh);background:var(--surface);border:1.5px solid var(--border);border-radius:24px;box-shadow:0 30px 70px -20px rgba(0,0,0,.55);display:none;flex-direction:column;overflow:hidden}
-@media(min-width:700px){.chat{left:auto;width:430px;right:22px;bottom:22px}}
-.chat.open{display:flex;animation:chatin .22s ease both}
-@keyframes chatin{from{opacity:0;transform:translateY(14px) scale(.98)}to{opacity:1;transform:none}}
-.chathead{position:relative;background:linear-gradient(120deg,#123a7d,#0284c7);color:#fff;padding:15px 16px;display:flex;align-items:center;gap:12px}
-.chathead img{width:46px;height:46px;border-radius:14px;object-fit:cover;pointer-events:none;flex:none}
-.chathead .grow{flex:1;min-width:0}.chathead b{font-size:17px;display:block}.chathead span{font-size:12.5px;color:#cfe6ff}
-.chatx{width:44px;height:44px;border-radius:13px;background:rgba(255,255,255,.18);color:#fff;font-size:20px;font-weight:900;display:grid;place-items:center;flex:none;position:relative;z-index:2}
-.msgs{flex:1;overflow-y:auto;padding:15px;display:flex;flex-direction:column;gap:11px;background:var(--surface3)}
-.msg{max-width:90%;padding:12px 14px;border-radius:17px;line-height:1.55;font-size:14.5px;white-space:pre-wrap;overflow-wrap:anywhere}
-.msg.bot{background:var(--surface);border:1.5px solid var(--border);border-bottom-left-radius:5px;align-self:flex-start}
-.msg.user{background:linear-gradient(120deg,var(--accent),var(--accent2));color:#fff;border-bottom-right-radius:5px;align-self:flex-end}
-.msg .steps{margin-top:9px;font-size:13px;background:var(--ok-soft);color:var(--ok);border-radius:11px;padding:9px 11px;font-weight:650;white-space:pre-wrap}
-.receipt{margin-top:10px;border:1.5px dashed var(--border);border-radius:13px;padding:11px;background:var(--surface3);font-size:13.5px;white-space:normal}
-.sugg{display:flex;gap:7px;flex-wrap:wrap;padding:10px 12px 2px;background:var(--surface)}
-.sugg button{font-size:12.5px;font-weight:700;border:1.5px solid var(--border);background:var(--surface3);border-radius:999px;padding:8px 11px;min-height:38px}
-.chatbar{display:flex;gap:8px;padding:11px 12px calc(11px + max(env(safe-area-inset-bottom,0px),0px));background:var(--surface)}
-.chatbar input{flex:1;border-radius:14px}
-.chatbar .send{width:50px;border-radius:14px;background:linear-gradient(135deg,var(--accent),var(--accent2));color:#fff;font-size:19px;flex:none}
-.chatbar .mic{width:50px;border-radius:14px;background:var(--surface2);font-size:19px;flex:none}
-.chatbar .mic.rec{background:var(--danger-soft);color:var(--danger)}
+.fab {
+  position: fixed;
+  right: 16px;
+  bottom: calc(
+    88px +
+      max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px))
+  );
+  z-index: 60;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  background: linear-gradient(90deg, var(--accent), var(--accent2));
+  color: #fff;
+  font-weight: 900;
+  padding: 14px 19px;
+  border-radius: 999px;
+  box-shadow: 0 18px 36px -12px rgba(29, 78, 216, 0.85);
+  font-size: 15.5px;
+}
+@media (min-width: 900px) {
+  .fab {
+    bottom: 28px;
+    right: 28px;
+  }
+}
+.chat {
+  position: fixed;
+  z-index: 80;
+  right: 12px;
+  left: 12px;
+  bottom: calc(
+    12px +
+      max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px))
+  );
+  height: min(640px, 86dvh);
+  background: var(--surface);
+  border: 1.5px solid var(--border);
+  border-radius: 24px;
+  box-shadow: 0 30px 70px -20px rgba(0, 0, 0, 0.55);
+  display: none;
+  flex-direction: column;
+  overflow: hidden;
+}
+@media (min-width: 700px) {
+  .chat {
+    left: auto;
+    width: 430px;
+    right: 22px;
+    bottom: 22px;
+  }
+}
+.chat.open {
+  display: flex;
+  animation: chatin 0.22s ease both;
+}
+@keyframes chatin {
+  from {
+    opacity: 0;
+    transform: translateY(14px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.chathead {
+  position: relative;
+  background: linear-gradient(120deg, #123a7d, #0284c7);
+  color: #fff;
+  padding: 15px 16px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.chathead img {
+  width: 46px;
+  height: 46px;
+  border-radius: 14px;
+  object-fit: cover;
+  pointer-events: none;
+  flex: none;
+}
+.chathead .grow {
+  flex: 1;
+  min-width: 0;
+}
+.chathead b {
+  font-size: 17px;
+  display: block;
+}
+.chathead span {
+  font-size: 12.5px;
+  color: #cfe6ff;
+}
+.chatx {
+  width: 44px;
+  height: 44px;
+  border-radius: 13px;
+  background: rgba(255, 255, 255, 0.18);
+  color: #fff;
+  font-size: 20px;
+  font-weight: 900;
+  display: grid;
+  place-items: center;
+  flex: none;
+  position: relative;
+  z-index: 2;
+}
+.msgs {
+  flex: 1;
+  overflow-y: auto;
+  padding: 15px;
+  display: flex;
+  flex-direction: column;
+  gap: 11px;
+  background: var(--surface3);
+}
+.msg {
+  max-width: 90%;
+  padding: 12px 14px;
+  border-radius: 17px;
+  line-height: 1.55;
+  font-size: 14.5px;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.msg.bot {
+  background: var(--surface);
+  border: 1.5px solid var(--border);
+  border-bottom-left-radius: 5px;
+  align-self: flex-start;
+}
+.msg.user {
+  background: linear-gradient(120deg, var(--accent), var(--accent2));
+  color: #fff;
+  border-bottom-right-radius: 5px;
+  align-self: flex-end;
+}
+.msg .steps {
+  margin-top: 9px;
+  font-size: 13px;
+  background: var(--ok-soft);
+  color: var(--ok);
+  border-radius: 11px;
+  padding: 9px 11px;
+  font-weight: 650;
+  white-space: pre-wrap;
+}
+.receipt {
+  margin-top: 10px;
+  border: 1.5px dashed var(--border);
+  border-radius: 13px;
+  padding: 11px;
+  background: var(--surface3);
+  font-size: 13.5px;
+  white-space: normal;
+}
+.sugg {
+  display: flex;
+  gap: 7px;
+  flex-wrap: wrap;
+  padding: 10px 12px 2px;
+  background: var(--surface);
+}
+.sugg button {
+  font-size: 12.5px;
+  font-weight: 700;
+  border: 1.5px solid var(--border);
+  background: var(--surface3);
+  border-radius: 999px;
+  padding: 8px 11px;
+  min-height: 38px;
+}
+.chatbar {
+  display: flex;
+  gap: 8px;
+  padding: 11px 12px
+    calc(11px + max(env(safe-area-inset-bottom, 0px), 0px));
+  background: var(--surface);
+}
+.chatbar input {
+  flex: 1;
+  border-radius: 14px;
+}
+.chatbar .send {
+  width: 50px;
+  border-radius: 14px;
+  background: linear-gradient(135deg, var(--accent), var(--accent2));
+  color: #fff;
+  font-size: 19px;
+  flex: none;
+}
+.chatbar .mic {
+  width: 50px;
+  border-radius: 14px;
+  background: var(--surface2);
+  font-size: 19px;
+  flex: none;
+}
+.chatbar .mic.rec {
+  background: var(--danger-soft);
+  color: var(--danger);
+}

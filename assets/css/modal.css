@@ -1,8 +1,68 @@
+/* ============================================================
+   VyapaarAI — Smart Shop Manager (by HeetDevLab)
+   File : assets/css/modal.css
+   Kaam : Neeche se khulne wali sheet (modal) ki styling.
+   Is file me:
+     - Overlay (peeche ka dhundla background)
+     - Sheet panel — receipt aur shop settings isi me khulte hain
+   Note : Ye web-live (demo) version hai — data browser me
+          hi rehta hai, refresh par demo data wapas aata hai.
+   ============================================================ */
+
 /* VyapaarAI — modal sheet (receipt, shop settings) */
 /* modal */
-.overlay{position:fixed;inset:0;z-index:70;background:rgba(4,16,38,.62);display:none;align-items:flex-end;justify-content:center;padding:0}
-.overlay.open{display:flex}
-.sheet{background:var(--surface);width:100%;max-width:620px;max-height:92dvh;overflow-y:auto;border-radius:24px 24px 0 0;padding:20px 18px calc(20px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
-@media(min-width:700px){.overlay{align-items:center;padding:20px}.sheet{border-radius:24px}}
-.sheethead{display:flex;align-items:center;gap:10px;margin-bottom:15px}.sheethead h2{flex:1;font-size:20px}
-.receiptbig{border:2px dashed var(--border);border-radius:16px;padding:16px;background:var(--surface3);line-height:1.6}
+.overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 70;
+  background: rgba(4, 16, 38, 0.62);
+  display: none;
+  align-items: flex-end;
+  justify-content: center;
+  padding: 0;
+}
+.overlay.open {
+  display: flex;
+}
+.sheet {
+  background: var(--surface);
+  width: 100%;
+  max-width: 620px;
+  max-height: 92dvh;
+  overflow-y: auto;
+  border-radius: 24px 24px 0 0;
+  padding: 20px 18px
+    calc(
+      20px +
+        max(
+          env(safe-area-inset-bottom, 0px),
+          var(--bottom-padding, 0px)
+        )
+    );
+}
+@media (min-width: 700px) {
+  .overlay {
+    align-items: center;
+    padding: 20px;
+  }
+  .sheet {
+    border-radius: 24px;
+  }
+}
+.sheethead {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 15px;
+}
+.sheethead h2 {
+  flex: 1;
+  font-size: 20px;
+}
+.receiptbig {
+  border: 2px dashed var(--border);
+  border-radius: 16px;
+  padding: 16px;
+  background: var(--surface3);
+  line-height: 1.6;
+}
