@@ -121,3 +121,12 @@ To prove that a small shop in India does not need complex software — it needs 
 **Heet Shah — HeetDevLab**
 BCA student, Android developer, Bhavnagar, India
 Projects: Sentinex Secure, Sentinex Vault, WebTools, VyapaarAI
+
+## Copyright & License
+
+Copyright © 2026 Heet Shah (HeetDevLab). All rights reserved.
+
+This repository contains the minified production build of VyapaarAI for
+viewing/demo purposes only. No part of this software — including its code,
+design, text or assets — may be copied, modified, redistributed or used in
+another product without prior written permission from the author.
